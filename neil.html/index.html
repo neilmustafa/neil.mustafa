@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neil Mustafa | Front-End Web Developer</title>
+  <meta name="description" content="Neil Mustafa - Front-End Web Developer. I build modern, responsive, and user-friendly websites with clean UI and smooth experience.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Neil Mustafa | Front-End Web Developer">
+  <meta property="og:description" content="I build modern, responsive, and user-friendly websites with clean UI and smooth experience.">
+  <meta property="og:image" content="https://yourwebsite.com/og-image.jpg">
+  <meta property="og:url" content="https://yourwebsite.com">
+  <meta property="og:type" content="website">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff;line-height:1.6;scroll-behavior:smooth;}
+    a{text-decoration:none;color:inherit;}
+    .container{width:90%;max-width:1100px;margin:auto;}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      flex-direction:column;
+      padding:0 20px;
+    }
+    .hero h1{font-size:3rem;font-weight:700;}
+    .hero h1 span{color:#00ff99;}
+    .hero-subtitle{
+      color:#ccc;
+      font-size:1.1rem;
+      max-width:700px;
+      margin:15px auto 30px;
+      line-height:1.5;
+      text-align:center;
+    }
+    .btns a{
+      display:inline-block;
+      margin:10px;
+      padding:12px 36px;
+      border-radius:30px;
+      border:1px solid #00ff99;
+      color:#00ff99;
+      transition:.3s;
+      font-size:.95rem;
+    }
+    .btns a:hover{background:#00ff99;color:#000;}
+
+    section{
+      padding:80px 0;
+      opacity:0;
+      transform:translateY(20px);
+      transition:all .8s ease-in-out;
+    }
+    section.visible{opacity:1;transform:translateY(0);}
+
+    h2{text-align:center;font-size:2.2rem;margin-bottom:40px;}
+
+    /* ABOUT */
+    .about p{max-width:750px;margin:auto;color:#bbb;text-align:center;font-size:1rem;}
+
+    /* SKILLS */
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:25px;text-align:center;}
+    .skill{background:#1a1a1a;padding:30px 20px;border-radius:16px;transition:.3s;}
+    .skill:hover{transform:translateY(-5px);}
+    .skill i{font-size:2.2rem;color:#00ff99;margin-bottom:12px;}
+    .skill p{font-size:.95rem;color:#ddd;}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;text-align:center;}
+    .service{background:#1a1a1a;padding:25px;border-radius:15px;transition:.3s;}
+    .service:hover{transform:translateY(-5px);}
+    .service i{font-size:2rem;color:#00ff99;margin-bottom:10px;}
+    .service p{color:#bbb;font-size:.95rem;}
+
+    /* TESTIMONIALS */
+    .testimonials{max-width:800px;margin:auto;display:grid;gap:25px;}
+    .testimonial{background:#1a1a1a;padding:25px;border-radius:15px;font-style:italic;color:#ccc;position:relative;transition:.3s;}
+    .testimonial:before{content:"“";font-size:2.5rem;color:#00ff99;position:absolute;top:-10px;left:15px;}
+    .testimonial:after{content:"”";font-size:2.5rem;color:#00ff99;position:absolute;bottom:-10px;right:15px;}
+    .testimonial:hover{transform:translateY(-5px);}
+
+    /* BLOG / UPDATES */
+    .blog{max-width:900px;margin:auto;display:grid;gap:25px;}
+    .post{background:#1a1a1a;padding:25px;border-radius:15px;transition:.3s;}
+    .post:hover{transform:translateY(-5px);}
+    .post h3{color:#00ff99;margin-bottom:8px;}
+    .post p{color:#ccc;font-size:.95rem;}
+    .post a{color:#00ff99;font-size:.9rem;text-decoration:underline;}
+
+    /* CONTACT */
+    .contact{text-align:center;}
+    .social a{margin:0 18px;font-size:1.6rem;color:#00ff99;transition:.3s;}
+    .social a:hover{color:#fff;}
+
+    footer{margin-top:70px;padding:25px 0;text-align:center;color:#666;font-size:.85rem;border-top:1px solid #1f1f1f;}
+
+
+
+    .avatar-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s ease;
+  z-index:999;
+}
+
+.avatar-modal.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.avatar-large{
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #00ff99;
+  box-shadow:0 0 40px rgba(0,255,153,.6);
+  animation: zoom .4s ease;
+}
+
+@keyframes zoom{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.close{
+  position:absolute;
+  top:30px;
+  right:40px;
+  font-size:40px;
+  color:#fff;
+  cursor:pointer;
+}
+
+
+.name-avatar{
+  cursor:pointer;
+}
+
+
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.hero-name{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  font-size:3rem;
+  font-weight:700;
+}
+
+.hero-name span{
+  color:#00ff99;
+}
+
+.hero-title{
+  color:#00ff99;
+  font-weight:600;
+  margin:10px 0;
+  letter-spacing:1px;
+}
+
+.hero-subtitle{
+  color:#ccc;
+  max-width:600px;
+  margin:15px auto 30px;
+}
+
+.name-avatar{
+  width:55px;
+  height:55px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #00ff99;
+  box-shadow:0 0 15px rgba(0,255,153,.5);
+  animation: float 4s ease-in-out infinite;
+  cursor:pointer;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+  100%{transform:translateY(0);}
+}
+
+
+
+.hero-name span{
+  position:relative;
+}
+
+.hero-name span::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#00ff99;
+  transition:.4s;
+}
+
+.hero-name:hover span::after{
+  width:100%;
+}
+
+
+
+.btns a{
+  position:relative;
+  overflow:hidden;
+}
+
+.btns a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#00ff99;
+  transform:translateX(-100%);
+  transition:.4s;
+  z-index:-1;
+}
+
+.btns a:hover::after{
+  transform:translateX(0);
+}
+
+.btns a:hover{
+  color:#000;
+}
+
+
+
+
+section::before{
+  content:"";
+  display:block;
+  width:60px;
+  height:2px;
+  background:#00ff99;
+  margin:0 auto 40px;
+  opacity:.4;
+}
+
+
+
+.project:nth-child(2){
+  transform:translateY(10px);
+}
+.project:nth-child(3){
+  transform:translateY(-10px);
+}
+
+
+
+
+/* ===== Responsive for Mobile ===== */
+@media (max-width:768px){
+
+  @media (max-width:768px){
+  .why-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+
+  /* Hero */
+  .hero h1{
+    font-size:2.2rem;
+    flex-direction:row;
+  }
+
+  .hero-name{
+    font-size:2rem;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero-title{
+    font-size:1rem;
+  }
+
+  .hero-subtitle{
+    font-size:.95rem;
+    max-width:90%;
+  }
+
+  .btns a{
+    font-size:.9rem;
+    padding:10px 24px;
+  }
+
+  /* Projects */
+  .projects{
+    grid-template-columns:1fr; /* كل مشروع في صف واحد */
+    gap:20px;
+  }
+
+  .project .content{
+    padding:15px;
+  }
+
+  .techstack span{
+    font-size:.7rem;
+    padding:3px 8px;
+  }
+
+  /* Skills & Services */
+  .skills, .services{
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  }
+
+  /* Testimonials & Blog */
+  .testimonials, .blog{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  /* Footer */
+  footer{
+    font-size:.8rem;
+    padding:20px 10px;
+  }
+}
+
+
+
+
+#loader{
+  position:fixed;
+  inset:0;
+  background:#0f0f0f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#loader::after{
+  content:"";
+  width:50px;
+  height:50px;
+  border:4px solid #1f1f1f;
+  border-top:4px solid #00ff99;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+
+
+#loader{
+  transition:opacity .6s ease;
+}
+#loader.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* WHY CHOOSE ME (MATCH PAGE STYLE) */
+.why-choose{
+  padding:80px 0;
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.why-box{
+  background:#1a1a1a;
+  padding:22px 18px;
+  border-radius:16px;
+  transition:.3s;
+}
+
+.why-box:hover{
+  transform:translateY(-5px);
+}
+
+.why-box i{
+  font-size:1.9rem;
+  color:#00ff99;
+  margin-bottom:12px;
+}
+
+.why-box h3{
+  font-size:1rem;
+  margin-bottom:8px;
+}
+
+.why-box p{
+  font-size:.9rem;
+  color:#bbb;
+  line-height:1.4;
+}
+
+#sticky-hire-btn{
+  position:fixed;
+  bottom:30px; /* المسافة من أسفل الصفحة */
+  right:30px;  /* على الجنب */
+  background:#00ff99;
+  color:#000;
+  padding:14px 28px;
+  border-radius:30px;
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  font-size:1rem;
+  text-decoration:none;
+  box-shadow:0 5px 15px rgba(0,255,153,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index:999;
+}
+
+#sticky-hire-btn:hover{
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:0 8px 20px rgba(0,255,153,0.6);
+}
+
+
+
+#sticky-hire-btn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#00ff99;
+  color:#000;
+  padding:10px 22px; /* الحجم الأساسي */
+  border-radius:25px;
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  font-size:0.9rem; 
+  text-decoration:none;
+  box-shadow:0 5px 15px rgba(0,255,153,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index:999;
+}
+
+#sticky-hire-btn:hover{
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:0 6px 18px rgba(0,255,153,0.5);
+}
+
+/* ===== Responsive for Mobile ===== */
+@media (max-width:768px){
+  #sticky-hire-btn{
+    padding:8px 18px;   /* أصغر Padding */
+    font-size:0.8rem;   /* أصغر خط */
+    bottom:20px;        /* أقرب للأسفل */
+    right:20px;         /* أقرب للزاوية */
+    border-radius:20px; /* أصغر حواف */
+  }
+}
+
+.btns a {
+  box-shadow: 0 0 10px #00ff99;
+}
+
+.btns a:hover {
+  box-shadow: 0 0 25px #00ff99;
+}
+
+
+body {
+  cursor: url('cursor.png'), auto;
+}
+
+
+#particles-js{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:#0f0f0f;
+}
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbdde1zcrr");
+</script>
+</head>
+<body>
+  <div id="particles-js"></div>
+<div id="loader">Loading...</div>
+
+  <div class="hero">
+  <div class="hero-center">
+
+    <h1 class="hero-name">
+      Hi, I’m <span>Neil mustafa</span>
+      <img src="profile.jpeg" alt="Neil Mustafa" class="name-avatar" onclick="openAvatar()">
+    </h1>
+
+    <p class="hero-title">Front-End Engineer</p>
+
+    <p class="hero-subtitle">
+      Specialized in building modern, responsive and user-friendly websites
+      with clean UI and smooth experience.
+    </p>
+
+    <div class="btns">
+      <a href="projects.html">View My Work</a>
+  <a href="hire-me.html">Hire Me</a>
+</div>
+
+</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="avatarModal" class="avatar-modal" onclick="closeAvatar()">
+  <span class="close">&times;</span>
+  <img src="profile.jpeg" class="avatar-large">
+</div>
+
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I’m a passionate front-end developer who enjoys turning ideas into
+        real, interactive websites. I focus on clean code, responsive layouts,
+        and delivering a professional look that helps businesses stand out online.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill"><i class="fab fa-html5"></i><p>HTML5</p></div>
+        <div class="skill"><i class="fab fa-css3-alt"></i><p>CSS3</p></div>
+        <div class="skill"><i class="fab fa-js"></i><p>JavaScript</p></div>
+        <div class="skill"><i class="fas fa-mobile-alt"></i><p>Responsive Design</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="container">
+      <h2>Services</h2>
+      <div class="services">
+        <div class="service"><i class="fas fa-laptop-code"></i><p>Website Development</p></div>
+        <div class="service"><i class="fas fa-pencil-ruler"></i><p>UI Implementation</p></div>
+        <div class="service"><i class="fas fa-file-code"></i><p>Landing Pages</p></div>
+        <div class="service"><i class="fas fa-tachometer-alt"></i><p>Website Optimization</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WHY CHOOSE ME -->
+   
+
+
+<section class="why-choose">
+  <div class="container">
+    <h2>Why Choose Me?</h2>
+
+    <div class="why-grid">
+      <div class="why-box">
+        <i class="fas fa-code"></i>
+        <h3>Clean & Scalable Code</h3>
+        <p>Well-structured, maintainable code that grows with your project.</p>
+      </div>
+
+      <div class="why-box">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Mobile-First Design</h3>
+        <p>Perfect experience on all devices, especially mobile users.</p>
+      </div>
+
+      <div class="why-box">
+        <i class="fas fa-bolt"></i>
+        <h3>Fast Delivery</h3>
+        <p>Quick turnaround without sacrificing quality or performance.</p>
+      </div>
+
+      
+      <div class="why-box">
+        <i class="fas fa-headset"></i>
+        <h3>After-Delivery Support</h3>
+        <p>Support even after the project is delivered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2>Testimonials</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          Neil delivered a clean and fast website with great attention to detail. Highly recommended!
+        </div>
+        <div class="testimonial">
+          Amazing work! Responsive design and smooth user experience, exceeded expectations.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG / UPDATES -->
+  <section class="blog-section">
+    <div class="container">
+      <h2>Latest Updates</h2>
+      <div class="blog">
+        <div class="post">
+          <h3>Launched Online Store Project</h3>
+          <p>Completed a modern e-commerce website with responsive design and clean UI. <a href="projects.html">View Project</a></p>
+        </div>
+        <div class="post">
+          <h3>Learning React.js</h3>
+          <p>Started building interactive components with React.js for future projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <div class="social">
+        <a href="https://wa.me/201025937786" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/share/15bCBA2WCp6/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/neil_mustafa" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+  <h3>Let’s work together</h3>
+  <div class="social">…</div>
+  <p>© 2026 Neil Mustafa</p>
+</footer>
+
+  <!-- Animation JS -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.2});
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+
+
+<script>
+function openAvatar(){
+  document.getElementById("avatarModal").classList.add("show");
+}
+
+function closeAvatar(){
+  document.getElementById("avatarModal").classList.remove("show");
+}
+</script>
+
+
+<script>
+window.onload = () => {
+  document.getElementById("loader").classList.add("hide");
+};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<!-- Sticky Hire Me Button -->
+<a href="hire-me.html" id="sticky-hire-btn">Quick Order</a>
+
+
+<script>
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 60 },
+    color: { value: "#00ff99" },
+    shape: { type: "circle" },
+    opacity: {
+      value: 0.3,
+      random: true
+    },
+    size: {
+      value: 3,
+      random: true
+    },
+    move: {
+      enable: true,
+      speed: 1,
+      direction: "none",
+      out_mode: "out"
+    },
+    line_linked: {
+      enable: true,
+      distance: 120,
+      color: "#00ff99",
+      opacity: 0.2,
+      width: 1
+    }
+  },
+  interactivity: {
+    events: {
+      onhover: {
+        enable: true,
+        mode: "grab"
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

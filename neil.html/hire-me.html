@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hire Me | Neil Mustafa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1100px;margin:auto}
+
+/* HERO */
+.hero{
+  padding:100px 20px;
+  text-align:center;
+}
+.hero h1{
+  font-size:2.6rem;
+}
+.hero h1 span{color:#00ff99}
+.hero p{
+  color:#ccc;
+  max-width:650px;
+  margin:15px auto 30px;
+}
+
+/* PROCESS */
+.process{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:60px;
+}
+.step{
+  background:#1a1a1a;
+  padding:25px;
+  border-radius:16px;
+  text-align:center;
+}
+.step i{
+  font-size:2rem;
+  color:#00ff99;
+  margin-bottom:12px;
+}
+.step h3{
+  font-size:1.1rem;
+  margin-bottom:8px;
+}
+.step p{
+  font-size:.95rem;
+  color:#bbb;
+}
+
+/* PRICING */
+.pricing{
+  margin:100px auto;
+  text-align:center;
+}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.plan{
+  background:#1a1a1a;
+  padding:30px 25px;
+  border-radius:18px;
+  transition:.3s;
+}
+.plan:hover{
+  transform:translateY(-6px);
+}
+.plan h3{
+  color:#00ff99;
+  margin-bottom:10px;
+}
+.price{
+  font-size:2rem;
+  font-weight:700;
+  margin:10px 0;
+}
+.plan ul{
+  list-style:none;
+  margin:20px 0;
+}
+.plan ul li{
+  margin:10px 0;
+  font-size:.9rem;
+  color:#ccc;
+}
+.plan a{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 28px;
+  border-radius:30px;
+  border:1px solid #00ff99;
+  color:#00ff99;
+  transition:.3s;
+}
+.plan a:hover{
+  background:#00ff99;
+  color:#000;
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  margin:80px 0;
+}
+.cta a{
+  display:inline-block;
+  padding:14px 40px;
+  border-radius:30px;
+  background:#00ff99;
+  color:#000;
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  padding:25px 0;
+  text-align:center;
+  color:#666;
+  border-top:1px solid #1f1f1f;
+  font-size:.85rem;
+}
+
+.faq{
+  padding:80px 0;
+}
+.faq-item{
+  background:#1a1a1a;
+  padding:22px;
+  border-radius:16px;
+  margin-bottom:15px;
+}
+.faq-item h4{
+  margin-bottom:8px;
+  color:#00ff99;
+}
+.faq-item p{
+  color:#bbb;
+  font-size:.95rem;
+}
+
+
+.order form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.order input,
+.order textarea{
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#1a1a1a;
+  color:#fff;
+  font-family:'Poppins';
+}
+.order button{
+  padding:14px;
+  border-radius:30px;
+  border:1px solid #00ff99;
+  background:transparent;
+  color:#00ff99;
+  cursor:pointer;
+  transition:.3s;
+}
+.order button:hover{
+  background:#00ff99;
+  color:#000;
+}
+
+section{
+  opacity:0;
+  transform:translateY(20px);
+  transition:.8s ease;
+}
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+body {
+  cursor: url('cursor.png'), auto;
+}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbdde1zcrr");
+</script>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="container">
+    <h1>Hire <span>Me</span></h1>
+    <p>
+      Looking for a modern, fast and responsive website?  
+      I help businesses turn ideas into professional web experiences.
+    </p>
+
+    <div class="process">
+      <div class="step">
+        <i class="fas fa-comments"></i>
+        <h3>Discuss</h3>
+        <p>We talk about your idea & goals.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-pencil-ruler"></i>
+        <h3>Design</h3>
+        <p>Clean UI focused on user experience.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-code"></i>
+        <h3>Develop</h3>
+        <p>Fast, responsive & scalable code.</p>
+      </div>
+      <div class="step">
+        <i class="fas fa-rocket"></i>
+        <h3>Launch</h3>
+        <p>Testing, delivery & support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2>Pricing Plans</h2>
+
+    <div class="pricing-grid">
+
+  <!-- Landing Page -->
+  <div class="plan">
+    <h3>Landing Page</h3>
+    <p class="price">500 EGP+</p>
+
+    <ul>
+      <li>✔ Responsive Design</li>
+      <li>✔ Modern UI</li>
+      <li>✔ Fast Delivery</li>
+      <li>✔ Free Support (3 Days)</li>
+    </ul>
+
+    <p style="font-size:.85rem;color:#aaa;margin-top:10px;">
+      ➕ Extended Support:
+      <br>• 1 Week: <strong>+300 EGP</strong>
+      <br>• 1 Month: <strong>+800 EGP</strong>
+    </p>
+
+    <a href="#order">Start Now</a>
+  </div>
+
+  <!-- Business Website -->
+  <div class="plan popular">
+    <h3>Business Website</h3>
+    <p class="price">1200 EGP+</p>
+
+    <ul>
+      <li>✔ Multi Pages</li>
+      <li>✔ Clean Code</li>
+      <li>✔ SEO Ready</li>
+      <li>✔ Free Support (3 Days)</li>
+    </ul>
+
+    <p style="font-size:.85rem;color:#aaa;margin-top:10px;">
+      ➕ Extended Support:
+      <br>• 1 Week: <strong>+300 EGP</strong>
+      <br>• 1 Month: <strong>+800 EGP</strong>
+    </p>
+
+    <a href="#order">Most Popular</a>
+  </div>
+
+  <!-- Custom Project -->
+  <div class="plan">
+    <h3>Custom Project</h3>
+    <p class="price">حسب الطلب</p>
+
+    <ul>
+      <li>✔ Custom Features</li>
+      <li>✔ Advanced UI</li>
+      <li>✔ Free Support (3 Days)</li>
+    </ul>
+
+    <p style="font-size:.85rem;color:#aaa;margin-top:10px;">
+      ➕ Support Plans:
+      <br>• 1 Week: <strong>+300 EGP</strong>
+      <br>• 1 Month: <strong>+800 EGP</strong>
+    </p>
+
+    <a href="#order">Contact Me</a>
+  </div>
+
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h4>⏱️ How long does it take?</h4>
+      <p>Landing pages usually take 2–4 days. Full websites depend on the project size.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>📱 Will my site be mobile-friendly?</h4>
+      <p>Yes, all websites are fully responsive and mobile-first.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>💳 How do we start?</h4>
+      <p>Just send your requirements through the form or WhatsApp and we’ll start immediately.</p>
+    </div>
+  </div>
+</section>
+<section class="order" id="order">
+  <div class="container">
+    <h2>Request Your Project</h2>
+
+    <form onsubmit="sendWhatsApp(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" placeholder="Describe your project..." required></textarea>
+      <button type="submit">Send Request</button>
+    </form>
+  </div>
+</section>
+
+
+<div class="cta">
+  <a href="index.html">← Back to Home</a>
+</div>
+
+<footer>
+  <h3>Let’s work together</h3>
+  <div class="social">…</div>
+  <p>© 2026 Neil Mustafa</p>
+</footer>
+
+
+<script>
+function sendWhatsApp(e){
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  const text = `Hello Neil 👋
+Name: ${name}
+Email: ${email}
+Project: ${message}`;
+
+  window.open(
+    `https://wa.me/201025937786?text=${encodeURIComponent(text)}`,
+    "_blank"
+  );
+}
+</script>
+
+
+<script>
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:.2});
+
+sections.forEach(sec=>observer.observe(sec));
+</script>
+
+
+</body>
+</html>
